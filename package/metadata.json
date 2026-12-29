@@ -8,6 +8,8 @@
         "Icon": "utilities-system-monitor",
         "Id": "org.zimu96.gestioneattivita",
         "License": "LGPL-2.0-or-later",
+        "BugReportUrl": "https://github.com/zimu96/plasma-gestione-attivita/issues",
+        "Website": "https://github.com/zimu96/plasma-gestione-attivita",
         "Name": "Task Manager Menu Entry",
         "Name[it]": "Gestione attività nel menu",
         "Version": "1.3.0"

@@ -1,11 +1,15 @@
 # Gestione attività nel menu (widget per KDE Plasma 6)
 
+<img src="store/logo.png" width="128" alt="logo">
+
 Tasto destro sulla barra delle applicazioni o sul pannello → **Gestione attività**, come su Windows.
 Trova i monitor installati (Monitor di sistema di KDE, Mission Center, Resources, btop, htop e altri):
 se ce n'è più di uno, quando aggiungi il widget chiede quale usare. Voce e icona del menu sono quelle del programma scelto. Si può cambiare nelle sue impostazioni.
 Solo QML: niente AUR, niente root, niente compilazione.
 
 ## Installazione
+
+Dai sorgenti:
 
     kpackagetool6 -t Plasma/Applet -i package      # -u per aggiornare
 
