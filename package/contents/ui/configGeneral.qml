@@ -1,20 +1,40 @@
+import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
+import org.kde.plasma.plasma5support as P5Support
+import "../code/monitor.js" as Monitor
 
 KCM.SimpleKCM {
-    property alias cfg_app: app.text
+    id: page
+
+    property string cfg_app
+    property var apps: []
     readonly property bool it: Qt.locale().name.startsWith("it")
 
-    Kirigami.FormLayout {
-        QQC2.TextField {
-            id: app
-            Kirigami.FormData.label: it ? "App da aprire:" : "Application to open:"
-            placeholderText: "org.kde.plasma-systemmonitor"
+    P5Support.DataSource {
+        engine: "executable"
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            page.apps = Monitor.parse(data.stdout);
         }
-        QQC2.Label {
-            text: it ? "Nome del file .desktop senza estensione. Vuoto: Mission Center o Monitor di sistema."
-                     : "Desktop file name without extension. Empty: Mission Center or System Monitor."
+        Component.onCompleted: connectSource(Monitor.detectCommand(page.cfg_app, Qt.locale().name))
+    }
+
+    Kirigami.FormLayout {
+        QQC2.ButtonGroup { id: choices }
+
+        Repeater {
+            model: page.apps
+            QQC2.RadioButton {
+                required property var modelData
+                required property int index
+                Kirigami.FormData.label: index === 0 ? (page.it ? "Quale monitor vuoi usare?" : "Which monitor do you want to use?") : ""
+                text: modelData.name
+                checked: modelData.id === Monitor.pick(page.apps, page.cfg_app)
+                QQC2.ButtonGroup.group: choices
+                onToggled: page.cfg_app = modelData.id
+            }
         }
     }
 }

@@ -4,6 +4,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
+import "../code/monitor.js" as Monitor
 
 PlasmoidItem {
     id: root
@@ -28,21 +29,51 @@ PlasmoidItem {
         onTriggered: root.openTaskManager()
     }
 
+    // Cerca i monitor installati; "launch" dice se poi aprirne uno.
+    P5Support.DataSource {
+        id: detector
+        engine: "executable"
+        property bool launch: false
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            root.found(Monitor.parse(data.stdout), launch);
+        }
+        function run(andLaunch) {
+            launch = andLaunch;
+            connectSource(Monitor.detectCommand(Plasmoid.configuration.app, Qt.locale().name));
+        }
+    }
+
     P5Support.DataSource {
         id: shell
         engine: "executable"
         onNewData: source => disconnectSource(source)
     }
 
+    function found(apps, launch) {
+        if (launch) {
+            const id = Monitor.pick(apps, Plasmoid.configuration.app);
+            if (id) {
+                shell.connectSource("kstart --application " + Monitor.clean(id));
+            }
+        } else if (apps.length > 1 && !Plasmoid.configuration.app && !Plasmoid.configuration.asked) {
+            // Più di uno: apre le impostazioni per far scegliere, una volta sola.
+            Plasmoid.configuration.asked = true;
+            const configure = Plasmoid.internalAction("configure");
+            if (configure) {
+                configure.trigger();
+            }
+        }
+    }
+
     function openTaskManager() {
-        // Solo caratteri da nome di file .desktop: il valore finisce in una shell.
-        const chosen = Plasmoid.configuration.app.replace(/[^A-Za-z0-9._-]/g, "");
-        const apps = (chosen ? chosen + " " : "") + "io.missioncenter.MissionCenter org.kde.plasma-systemmonitor";
-        shell.connectSource("for a in " + apps + "; do "
-            + "for d in \"$HOME/.local/share\" /usr/local/share /usr/share "
-            + "\"$HOME/.local/share/flatpak/exports/share\" /var/lib/flatpak/exports/share; do "
-            + "[ -f \"$d/applications/$a.desktop\" ] && exec kstart --application \"$a\"; "
-            + "done; done");
+        detector.run(true);
+    }
+
+    Timer {
+        interval: 1000
+        running: true
+        onTriggered: detector.run(false)
     }
 
     function addTo(applet) {

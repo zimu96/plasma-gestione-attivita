@@ -6,6 +6,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QTimer>
+#include <KConfigGroup>
 #include <cstdio>
 #include <unistd.h>
 
@@ -38,6 +39,7 @@ int main(int argc, char **argv)
         if (tasks) {
             dump("barra applicazioni", tasks);
         }
+        printf("chiesto quale usare: %s\n", widget->config().group(QStringLiteral("General")).readEntry("asked", false) ? "si" : "no");
         delete widget;
         dump("pannello dopo la rimozione", panel);
         _exit(0);
