@@ -18,7 +18,7 @@ static void dump(const char *title, Plasma::Applet *applet)
 {
     printf("%s:\n", title);
     for (QAction *a : applet->contextualActions()) {
-        printf("  %s\n", qPrintable(a->text()));
+        printf("  %s [%s]\n", qPrintable(a->text()), qPrintable(a->icon().name()));
     }
     fflush(stdout);
 }
@@ -33,6 +33,9 @@ int main(int argc, char **argv)
     Plasma::Applet *tasks = panel->createApplet(QStringLiteral("org.kde.plasma.icontasks"));
     Plasma::Applet *widget = panel->createApplet(QStringLiteral("org.zimu96.gestioneattivita"));
     fprintf(stderr, "[widget %p valido=%d]\n", static_cast<void *>(widget), widget && widget->pluginMetaData().isValid());
+    if (qEnvironmentVariableIsSet("APP")) {
+        widget->config().group(QStringLiteral("General")).writeEntry("app", qEnvironmentVariable("APP"));
+    }
     PlasmaQuick::AppletQuickItem::itemForApplet(widget);
     QTimer::singleShot(5000, [&] {
         dump("pannello", panel);

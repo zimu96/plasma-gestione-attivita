@@ -13,19 +13,22 @@ PlasmoidItem {
     // Widget a cui si aggiunge la voce, oltre al pannello stesso.
     readonly property var taskManagers: ["org.kde.plasma.icontasks", "org.kde.plasma.taskmanager"]
     property var done: []
+    // Icona dell'app che si aprirà.
+    property string appIcon: "utilities-system-monitor"
+    Plasmoid.icon: appIcon
 
     // Nascosto: il pannello lo mostra solo in modalità modifica.
     Plasmoid.status: PlasmaCore.Types.HiddenStatus
     preferredRepresentation: compactRepresentation
     compactRepresentation: Kirigami.Icon {
-        source: "utilities-system-monitor"
+        source: root.appIcon
     }
     toolTipMainText: label
 
     PlasmaCore.Action {
         id: openAction
         text: root.label
-        icon.name: "utilities-system-monitor"
+        icon.name: root.appIcon
         onTriggered: root.openTaskManager()
     }
 
@@ -51,8 +54,10 @@ PlasmoidItem {
     }
 
     function found(apps, launch) {
+        const id = Monitor.pick(apps, Plasmoid.configuration.app);
+        const current = apps.find(app => app.id === id);
+        appIcon = current ? current.icon : "utilities-system-monitor";
         if (launch) {
-            const id = Monitor.pick(apps, Plasmoid.configuration.app);
             if (id) {
                 shell.connectSource("kstart --application " + Monitor.clean(id));
             }
@@ -64,6 +69,12 @@ PlasmoidItem {
                 configure.trigger();
             }
         }
+    }
+
+    // Scelta cambiata: aggiorna subito l'icona.
+    Connections {
+        target: Plasmoid.configuration
+        function onAppChanged() { detector.run(false) }
     }
 
     function openTaskManager() {

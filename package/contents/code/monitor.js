@@ -23,7 +23,7 @@ function clean(id) {
     return (id || "").replace(/[^A-Za-z0-9._-]/g, "");
 }
 
-// Comando che stampa "id|nome" per ogni app presente tra quelle richieste.
+// Comando che stampa "id|icona|nome" per ogni app presente tra quelle richieste.
 function detectCommand(extra, locale) {
     var ids = known.slice();
     var chosen = clean(extra);
@@ -37,15 +37,20 @@ function detectCommand(extra, locale) {
         + "f=\"$d/applications/$a.desktop\"; [ -f \"$f\" ] || continue; "
         + "n=$(sed -n 's/^Name\\[" + lang + "\\]=//p' \"$f\" | head -n1); "
         + "[ -n \"$n\" ] || n=$(sed -n 's/^Name=//p' \"$f\" | head -n1); "
-        + "printf '%s|%s\\n' \"$a\" \"$n\"; break; done; done";
+        + "c=$(sed -n 's/^Icon=//p' \"$f\" | head -n1); "
+        + "printf '%s|%s|%s\\n' \"$a\" \"$c\" \"$n\"; break; done; done";
 }
 
 function parse(output) {
     return output.split("\n").filter(function (line) {
         return line.indexOf("|") > 0;
     }).map(function (line) {
-        var i = line.indexOf("|");
-        return { id: line.slice(0, i), name: line.slice(i + 1) || line.slice(0, i) };
+        var parts = line.split("|");
+        return {
+            id: parts[0],
+            icon: parts[1] || "utilities-system-monitor",
+            name: parts.slice(2).join("|") || parts[0]
+        };
     });
 }
 

@@ -31,6 +31,7 @@ KCM.SimpleKCM {
                 required property int index
                 Kirigami.FormData.label: index === 0 ? (page.it ? "Quale monitor vuoi usare?" : "Which monitor do you want to use?") : ""
                 text: modelData.name
+                icon.name: modelData.icon
                 checked: modelData.id === Monitor.pick(page.apps, page.cfg_app)
                 QQC2.ButtonGroup.group: choices
                 onToggled: page.cfg_app = modelData.id
