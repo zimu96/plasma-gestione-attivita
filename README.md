@@ -9,8 +9,8 @@ Solo QML: niente AUR, niente root, niente compilazione.
 
     kpackagetool6 -t Plasma/Applet -i package      # -u per aggiornare
 
-Poi aggiungere il widget **Gestione attività nel menu** al pannello. Mostra l'icona del
-monitor scelto (un clic lo apre). Togliendolo sparisce anche la voce.
+Poi aggiungere il widget **Gestione attività nel menu** al pannello. Si vede solo in modalità
+modifica, con l'icona del monitor scelto. Togliendolo sparisce anche la voce.
 
 ## Pacchetto per il KDE Store
 

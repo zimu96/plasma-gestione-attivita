@@ -19,7 +19,9 @@ PlasmoidItem {
     property string appIcon: "utilities-system-monitor"
     Plasmoid.icon: appIcon
 
-    // Icona sempre visibile, per riconoscere il widget: un clic apre il monitor.
+    // Visibile solo in modalità modifica del pannello, per riconoscere il widget.
+    Plasmoid.status: Plasmoid.containment?.corona?.editMode
+        ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
     preferredRepresentation: compactRepresentation
     compactRepresentation: MouseArea {
         hoverEnabled: true

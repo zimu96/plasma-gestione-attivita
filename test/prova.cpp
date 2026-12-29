@@ -44,6 +44,10 @@ int main(int argc, char **argv)
         if (tasks) {
             dump("barra applicazioni", tasks);
         }
+        printf("stato normale: %d\n", int(widget->status()));
+        corona->setEditMode(true);
+        QApplication::processEvents();
+        printf("stato in modifica: %d\n", int(widget->status()));
         printf("chiesto quale usare: %s\n", widget->config().group(QStringLiteral("General")).readEntry("asked", false) ? "si" : "no");
         delete widget;
         dump("pannello dopo la rimozione", panel);
