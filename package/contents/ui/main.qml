@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: LGPL-2.0-or-later */
 import QtQuick
+import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
@@ -20,10 +21,16 @@ PlasmoidItem {
     Plasmoid.icon: appIcon
 
     // Visibile solo in modalità modifica del pannello, per riconoscere il widget.
-    Plasmoid.status: Plasmoid.containment?.corona?.editMode
+    // La "configurazione pannello" è userConfiguring del pannello, non editMode.
+    Plasmoid.status: Plasmoid.containment?.userConfiguring || Plasmoid.containment?.corona?.editMode
         ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
-    preferredRepresentation: compactRepresentation
-    compactRepresentation: MouseArea {
+    // Serve fullRepresentation: con la sola "compact" Plasma non disegna niente.
+    preferredRepresentation: fullRepresentation
+    fullRepresentation: MouseArea {
+        Layout.minimumWidth: Kirigami.Units.iconSizes.small
+        Layout.minimumHeight: Kirigami.Units.iconSizes.small
+        Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+        Layout.preferredHeight: Kirigami.Units.iconSizes.medium
         hoverEnabled: true
         onClicked: root.openTaskManager()
 
