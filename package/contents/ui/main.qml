@@ -42,6 +42,15 @@ PlasmoidItem {
     }
     toolTipMainText: label
 
+    // L'elenco "Aggiungi oggetti" cerca l'icona per nome nel tema: ci copia il logo.
+    function installLogo() {
+        const logo = decodeURIComponent(Qt.resolvedUrl("../images/logo.svg").toString().replace("file://", ""));
+        const quoted = "'" + logo.replace(/'/g, "'\\''") + "'";
+        shell.connectSource("d=\"${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps\"; "
+            + "f=\"$d/org.zimu96.gestioneattivita.svg\"; "
+            + "cmp -s " + quoted + " \"$f\" || { mkdir -p \"$d\" && cp " + quoted + " \"$f\"; }");
+    }
+
     PlasmaCore.Action {
         id: openAction
         text: root.label
@@ -137,5 +146,8 @@ PlasmoidItem {
         onTriggered: root.addEverywhere()
     }
 
-    Component.onCompleted: addEverywhere()
+    Component.onCompleted: {
+        addEverywhere();
+        installLogo();
+    }
 }

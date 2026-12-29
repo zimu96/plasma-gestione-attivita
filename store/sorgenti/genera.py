@@ -48,6 +48,8 @@ def menu_row(x, y, label, icon="", highlight=False, dim="#eff0f1"):
 
 
 save("logo", 512, 512, mark(0, 0, 512))
+# La stessa copia va dentro il widget.
+(here.parents[1] / "package/contents/images/logo.svg").write_text((here / "logo.svg").read_text())
 
 x, y = 640, 400
 dots = lambda yy: rect(x + 34, yy + 17, 24, 24, "#7f8c9d", 6)

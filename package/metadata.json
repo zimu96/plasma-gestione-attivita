@@ -5,7 +5,7 @@
         "Category": "System Information",
         "Description": "Adds a Task Manager entry to the taskbar and panel right-click menu",
         "Description[it]": "Aggiunge Gestione attività al menu del tasto destro di barra e pannello",
-        "Icon": "utilities-system-monitor",
+        "Icon": "org.zimu96.gestioneattivita",
         "Id": "org.zimu96.gestioneattivita",
         "License": "LGPL-2.0-or-later",
         "BugReportUrl": "https://github.com/zimu96/plasma-gestione-attivita/issues",

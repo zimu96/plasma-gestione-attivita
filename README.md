@@ -7,6 +7,9 @@ Trova i monitor installati (Monitor di sistema di KDE, Mission Center, Resources
 se ce n'è più di uno, quando aggiungi il widget chiede quale usare. Voce e icona del menu sono quelle del programma scelto. Si può cambiare nelle sue impostazioni.
 Solo QML: niente AUR, niente root, niente compilazione.
 
+![Menu](store/anteprima-1-menu.png)
+![Scelta del monitor](store/anteprima-2-scelta.png)
+
 ## Installazione
 
 Dai sorgenti:
