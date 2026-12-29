@@ -9,7 +9,9 @@ import "../code/monitor.js" as Monitor
 PlasmoidItem {
     id: root
 
-    readonly property string label: Qt.locale().name.startsWith("it") ? "Gestione attività" : "Task Manager"
+    // La voce si chiama come il programma che si aprirà.
+    property string appName: ""
+    readonly property string label: appName || (Qt.locale().name.startsWith("it") ? "Gestione attività" : "Task Manager")
     // Widget a cui si aggiunge la voce, oltre al pannello stesso.
     readonly property var taskManagers: ["org.kde.plasma.icontasks", "org.kde.plasma.taskmanager"]
     property var done: []
@@ -57,6 +59,7 @@ PlasmoidItem {
         const id = Monitor.pick(apps, Plasmoid.configuration.app);
         const current = apps.find(app => app.id === id);
         appIcon = current ? current.icon : "utilities-system-monitor";
+        appName = current ? current.name : "";
         if (launch) {
             if (id) {
                 shell.connectSource("kstart --application " + Monitor.clean(id));

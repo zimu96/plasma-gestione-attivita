@@ -7,6 +7,7 @@
 #include <QApplication>
 #include <QTimer>
 #include <KConfigGroup>
+#include <QIcon>
 #include <cstdio>
 #include <unistd.h>
 
@@ -26,6 +27,7 @@ static void dump(const char *title, Plasma::Applet *applet)
 int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
+    QIcon::setThemeName(QStringLiteral("breeze"));
     auto *corona = new FakeCorona;
     fprintf(stderr, "[corona]\n");
     Plasma::Containment *panel = corona->createContainment(QStringLiteral("org.kde.panel"));
