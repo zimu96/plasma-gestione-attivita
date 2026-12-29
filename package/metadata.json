@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "Zimu96" } ],
+        "Category": "System Information",
+        "Description": "Adds a Task Manager entry to the taskbar and panel right-click menu",
+        "Description[it]": "Aggiunge Gestione attività al menu del tasto destro di barra e pannello",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.zimu96.gestioneattivita",
+        "License": "LGPL-2.0-or-later",
+        "Name": "Task Manager Menu Entry",
+        "Name[it]": "Gestione attività nel menu",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
