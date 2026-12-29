@@ -19,11 +19,17 @@ PlasmoidItem {
     property string appIcon: "utilities-system-monitor"
     Plasmoid.icon: appIcon
 
-    // Nascosto: il pannello lo mostra solo in modalità modifica.
-    Plasmoid.status: PlasmaCore.Types.HiddenStatus
+    // Icona sempre visibile, per riconoscere il widget: un clic apre il monitor.
     preferredRepresentation: compactRepresentation
-    compactRepresentation: Kirigami.Icon {
-        source: root.appIcon
+    compactRepresentation: MouseArea {
+        hoverEnabled: true
+        onClicked: root.openTaskManager()
+
+        Kirigami.Icon {
+            anchors.fill: parent
+            source: root.appIcon
+            active: parent.containsMouse
+        }
     }
     toolTipMainText: label
 

@@ -21,13 +21,13 @@ Right-click your taskbar or panel and open your system monitor, like on Windows.
 - If more than one is installed, it asks which one to use; you can change it in the widget settings
 - Pure QML: no compilation, no root
 
-How to use: add the widget to your panel. It stays hidden (visible only in Edit Mode). Remove it and the menu entry disappears.
+How to use: add the widget to your panel. It shows the icon of your monitor (click to open it). Remove it and the menu entry disappears.
 
 ---
 
 Tasto destro sulla barra delle applicazioni o sul pannello e apri il monitor di sistema, come su Windows.
 Voce e icona sono quelle del programma scelto. Se ne hai più di uno installato, il widget chiede quale usare.
-Aggiungi il widget al pannello: resta nascosto e si vede solo in modalità modifica.
+Aggiungi il widget al pannello: mostra l'icona del monitor scelto, e un clic lo apre.
 
 ## Changelog
 1.3.0 - First release: menu entry with the name and icon of your system monitor, chooser when more than one is installed.
